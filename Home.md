@@ -28,23 +28,23 @@ ACCESS_TOKEN_LIFESPAN=111600
 TRACKER_TOKEN_SECRET=...your secret text...
 SUPERUSER_USERNAME=root
 SUPERUSER_PASSWORD=12345678
-CLIENT_URL=https://your-trek.com
+CLIENT_URL=https://your-trek.example.com
 ```
 
 ### Environmental variables table
 
-| ENV                   | Example value              | Description                                                     |
-|-----------------------|----------------------------|-----------------------------------------------------------------|
-| POSTGRES_USER         | trek                       | Database user                                                   |
-| POSTGRES_PASSWORD     | 12345678                   | Database password                                               |
-| POSTGRES_PORT         | 5432                       | Database port                                                   |
-| POSTGRES_DB           | trek                       | Database name                                                   |
-| ACCESS_TOKEN_SECRET   | ...your secret text...     | User access token secret, should be long unique secret text.    |
-| ACCESS_TOKEN_LIFESPAN | 111600                     | User access token lifespan in seconds.                          |
-| TRACKER_TOKEN_SECRET  | ...your secret text...     | Tracker access token secret, should be long unique secret text. |
-| SUPERUSER_USERNAME    | root                       | Trek admin username                                             |
-| SUPERUSER_PASSWORD    | 12345678                   | Trek admin password                                             |
-| CLIENT_URL            | https://your-trek.com      | Trek client URL                                                 |
+| ENV                   | Example value                 | Description                                                     |
+|-----------------------|-------------------------------|-----------------------------------------------------------------|
+| POSTGRES_USER         | trek                          | Database user                                                   |
+| POSTGRES_PASSWORD     | 12345678                      | Database password                                               |
+| POSTGRES_PORT         | 5432                          | Database port                                                   |
+| POSTGRES_DB           | trek                          | Database name                                                   |
+| ACCESS_TOKEN_SECRET   | ...your secret text...        | User access token secret, should be long unique secret text.    |
+| ACCESS_TOKEN_LIFESPAN | 111600                        | User access token lifespan in seconds.                          |
+| TRACKER_TOKEN_SECRET  | ...your secret text...        | Tracker access token secret, should be long unique secret text. |
+| SUPERUSER_USERNAME    | root                          | Trek admin username                                             |
+| SUPERUSER_PASSWORD    | 12345678                      | Trek admin password                                             |
+| CLIENT_URL            | https://your-trek.example.com | Trek client URL                                                 |
 
 ## Running the Docker compose
 
@@ -60,16 +60,18 @@ Now the server is running on server's `http://localhost:8080`
 
 ## Create DNS record (optional)
 
-Create DNS `A` record pointing to your machine's public IP.
+Create DNS `A` record for subdomain pointing to your machine's public IP.
 
 ## Configure Nginx reverse proxy
 
-Create Nginx config file `/etc/nginx/conf.d/your-trek.conf` with following config:
+Create Nginx config file `/etc/nginx/conf.d/your-trek-backend.conf` with following config:
+
+**Replace `your-trek-backend.example.com` with your machine's public IP or optionally DNS name.**
 
 ```conf
 server {
     listen 80;
-    server_name your-trek-backend.com;
+    server_name your-trek-backend.example.com;
 
     location / {
         proxy_pass http://127.0.0.1:8080/;
@@ -80,13 +82,22 @@ server {
 }
 ```
 
-**Replace `your-trek-backend.com` with your machine's public IP or optionally DNS name.**
-
 ## Configure HTTPS (optional)
 
 If you have used domain name in the Nginx configuration, you can generate SSL certificate to use SSL.
 
 Install [Certbot](https://certbot.eff.org/):
 
-sudo apt install certbot python3-certbot-nginx
-sudo certbot --nginx -d trek-backend.example.cz
+```bash
+$ sudo apt install certbot python3-certbot-nginx
+```
+
+Automatically configure HTTPS using [Let's Encrypt](https://letsencrypt.org/). **Replace `your-trek-backend.example.com` with your DNS name:**
+
+```bash
+$ sudo certbot --nginx -d your-trek-backend.example.com
+```
+
+## Success
+
+You have installed Trek serever!
