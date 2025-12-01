@@ -66,11 +66,11 @@ Create DNS `A` record for subdomain pointing to your machine's public IP.
 
 Create Nginx config file `/etc/nginx/conf.d/your-trek-backend.conf` with following config:
 
-**Replace `your-trek-backend.example.com` with your machine's public IP or optionally DNS name.**
+**Replace `your-trek-backend.example.com` and `public_ip` with your machine's public IP or optionally DNS name.**
 
 ```conf
 server {
-    listen 80;
+    listen public_ip:80;
     server_name your-trek-backend.example.com;
 
     location / {
