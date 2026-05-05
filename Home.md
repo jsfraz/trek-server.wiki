@@ -46,6 +46,18 @@ CLIENT_URL=https://your-trek.example.com
 | SUPERUSER_PASSWORD    | 12345678                      | Trek admin password                                             |
 | CLIENT_URL            | https://your-trek.example.com | Trek client URL                                                 |
 
+## CI/CD Deployment
+
+The application uses GitHub Actions to automatically build and deploy when pushing to the main branch. For this process to work correctly, the following secret keys must be set in the repository settings (Settings > Secrets and variables > Actions):
+
+| Secret | Description |
+| --- | --- |
+| VPS_HOST | IP address or domain name of the VPS server |
+| VPS_USERNAME | Username for SSH access |
+| VPS_SSH_KEY | Private SSH key for server access |
+| VPS_PORT | SSH port (usually 22) |
+| PROJECT_PATH | Absolute path to the directory to clone the project to on the VPS server |
+
 ## Running the Docker compose
 
 This command runs the compose file and creates the container.
